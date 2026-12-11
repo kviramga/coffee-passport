@@ -1,0 +1,187 @@
+# Coffee Passport
+ 
+A personal coffee journal built with Python, Flask, and SQLite. Coffee Passport lets users keep track of their coffee shop visits, record drinks and ratings, and explore their coffee habits through filtered reports and statistics.
+
+## Features
+
+### Visit Tracking
+- Add coffee shop visits with the shop, drink, date, rating, amount spent, and notes.
+- Edit existing visit records.
+- Delete visits.
+- View visit history, organized by date.
+
+### Reports and Statistics
+- Filter visits by date range, coffee shop, drink category, and minimum rating.
+- View total number of visits.
+- Calculate average ratings and total spending.
+- Compare visit counts across coffee shops and drink categories.
+- View individual visits matching selected filters.
+
+### Database Functionality
+- Relational database with primary keys and foreign keys.
+- SQLAlchemy ORM for database queries and operations.
+- Parameterized queries to help protect against SQL injection.
+- Database transactions with commit and rollback handling.
+- Indexes to improve query performance.
+
+## Technologies Used
+
+- **Python** – Application logic and backend development
+- **Flask** – Web application framework
+- **Flask-SQLAlchemy** – Database integration and ORM
+- **SQLAlchemy** – Database queries, transactions, and indexing
+- **SQLite** – Relational database
+- **HTML/CSS** – Application interface
+
+## Database Design
+
+The application uses three main tables:
+
+| Table | Description |
+|---|---|
+| `coffee_shops` | Stores coffee shop information, including names and addresses. |
+| `drink_categories` | Stores drink categories such as Latte, Matcha, Cold Brew, and Tea. |
+| `visits` | Stores individual visits, including the selected shop, drink category, date, rating, spending, and notes. |
+
+### Relationships
+
+- One coffee shop can have many visits (one-to-many).
+- One drink category can be associated with many visits (one-to-many).
+- Each visit references one coffee shop and one drink category through foreign keys.
+
+### Indexes
+
+Three indexes are defined on the `visits` table:
+
+| Index | Column | Purpose |
+|---|---|---|
+| `idx_visits_visit_date` | `visit_date` | Supports date ordering and date-based queries. |
+| `idx_visits_shop_id` | `shop_id` | Supports filtering visits by coffee shop. |
+| `idx_visits_category_id` | `category_id` | Supports filtering visits by drink category. |
+
+The indexes were evaluated using SQLite's `EXPLAIN QUERY PLAN`.
+
+## Getting Started
+
+### Prerequisites
+
+- Python installed
+- pip (Python package installer)
+
+### Installation
+
+1. Clone or download this repository.
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd "CS 348 Project"
+   ```
+
+3. Create a virtual environment:
+
+   ```bash
+   python -m venv venv
+   ```
+
+4. Activate the virtual environment.
+
+   **Windows PowerShell:**
+
+   ```powershell
+   .\venv\Scripts\Activate.ps1
+   ```
+
+5. Install the required packages:
+
+   ```bash
+   pip install Flask Flask-SQLAlchemy
+   ```
+
+### Running the Application
+
+Start the Flask application:
+
+```bash
+python app.py
+```
+
+Open the local application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+The database tables and initial coffee shop and drink category records are initialized when the application starts.
+
+## Project Structure
+
+```text
+CS 348 Project/
+│
+├── README
+├── app.py
+├── models.py
+├── database.py
+├── templates/
+│   ├── base.html
+│   ├── visits.html
+│   ├── add_visit.html
+│   ├── edit_visit.html
+│   └── reports.html
+│
+├── static/
+│   └── style.css
+│
+└── instance/
+    └── coffee_passport.db
+```
+
+## Database Security and Transactions
+
+Coffee Passport uses SQLAlchemy ORM queries rather than constructing SQL statements by concatenating user input. SQLAlchemy's parameterized query handling helps protect against SQL injection.
+
+The application also validates user input, including dates, ratings, spending amounts, and selected database records.
+
+Database changes are handled through transactions:
+- `commit()` saves successful database operations.
+- `rollback()` reverses pending changes when a database error occurs.
+
+SQLite's default serializable isolation level is used for this single-user application.
+
+## Testing
+
+The following functionality was tested:
+
+- Adding, editing, and deleting visits.
+- Filtering reports by date, shop, category, and rating.
+- Handling SQL injection-style input.
+- Verifying the existence of all three database indexes.
+- Comparing query execution plans before and after indexing.
+- Testing transaction rollback by attempting to insert an invalid record.
+- Confirming that existing visit data remains unchanged after a failed transaction.
+
+## AI Usage
+
+I used ChatGPT as a coding and debugging assistant during development.
+
+This included:
+- Explaining SQLAlchemy queries and database concepts.
+- Reviewing database queries for potential SQL injection vulnerabilities.
+- Identifying useful indexes based on application query patterns.
+- Explaining transactions, commits, rollbacks, and isolation levels.
+- Helping develop database tests and troubleshoot errors.
+- Assisting with documentation and explanations of implementation decisions.
+- Assisting with development and programming.
+
+AI-generated suggestions were reviewed and tested before being incorporated into the project. Indexes were verified using SQLite's `PRAGMA index_list`, query execution plans were compared using `EXPLAIN QUERY PLAN`, and transaction rollback behavior was tested by intentionally attempting an invalid database insertion.
+
+All final implementation decisions and code were reviewed to ensure the application worked as intended.
+
+## Project Information
+
+**Course:** CS 348 – Information Systems
+
+**Project:** Coffee Passport
+
+**Database:** SQLite
